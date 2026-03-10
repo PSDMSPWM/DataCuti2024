@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Data Cuti 2023</title>
+
+<style>
+body{
+    font-family: Arial;
+    padding:40px;
+    background:#f4f6f8;
+}
+
+table{
+    border-collapse: collapse;
+    width:100%;
+    background:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:8px;
+}
+
+th{
+    background:#2c3e50;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+h1{
+    margin-bottom:20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Daftar Cuti 2024</h1>
+
+<table id="csvTable"></table>
+
+<script>
+
+const csvData = `NO;NIP;Nama;Nama Divisi;Tanggal Cuti;Validasi Hrd;Validasi Ketua;Validasi Kepala Unit
+1;05/A/AKP;Ns. Oda Debora, S.Kep., M.Kep;Dosen S1 Keperawatan;2024-01-19;yes;yes;yes
+2;05/A/AKP;Ns. Oda Debora, S.Kep., M.Kep;Dosen S1 Keperawatan;2024-01-17;yes;yes;yes
+3;05/A/AKP;Ns. Oda Debora, S.Kep., M.Kep;Dosen S1 Keperawatan;2024-04-18;yes;yes;yes
+4;05/A/AKP;Ns. Oda Debora, S.Kep., M.Kep;Dosen S1 Keperawatan;2024-03-28;yes;yes;yes
+5;05/A/AKP;Ns. Oda Debora, S.Kep., M.Kep;Dosen S1 Keperawatan;2024-04-09;yes;yes;yes
+6;05/A/AKP;Ns. Oda Debora, S.Kep., M.Kep;Dosen S1 Keperawatan;2024-04-12;yes;yes;yes
+7;05/A/AKP;Ns. Oda Debora, S.Kep., M.Kep;Dosen S1 Keperawatan;2024-04-22;yes;yes;yes
+8;2018.01.24/;Ns. Yafet Pradikatama Prihanto, M.Kep;Dosen S1 Keperawatan;2024-03-28;yes;yes;yes
+9;2018.01.24/;Ns. Yafet Pradikatama Prihanto, M.Kep;Dosen S1 Keperawatan;2024-04-09;yes;yes;yes
+10;2018.01.24/;Ns. Yafet Pradikatama Prihanto, M.Kep;Dosen S1 Keperawatan;2024-04-12;yes;yes;yes
+11;07/A/AKP;Ns. Elizabeth Yun-Yun Vinsur, M.Kep;Dosen S1 Keperawatan;2024-02-09;yes;yes;yes
+12;07/A/AKP;Ns. Elizabeth Yun-Yun Vinsur, M.Kep;Dosen S1 Keperawatan;2024-02-16;yes;yes;yes
+13;07/A/AKP;Ns. Elizabeth Yun-Yun Vinsur, M.Kep;Dosen S1 Keperawatan;2024-03-28;yes;yes;yes
+14;07/A/AKP;Ns. Elizabeth Yun-Yun Vinsur, M.Kep;Dosen S1 Keperawatan;2024-04-09;yes;yes;yes
+15;07/A/AKP;Ns. Elizabeth Yun-Yun Vinsur, M.Kep;Dosen S1 Keperawatan;2024-04-12;yes;yes;yes
+16;2016.01.14/;Ns. Maria Prieska Putri P. Ati, S.Kep., M.Kes;Dosen S1 Keperawatan;2024-03-28;yes;yes;yes
+17;2016.01.14/;Ns. Maria Prieska Putri P. Ati, S.Kep., M.Kes;Dosen S1 Keperawatan;2024-04-09;yes;yes;yes
+18;2016.01.14/;Ns. Maria Prieska Putri P. Ati, S.Kep., M.Kes;Dosen S1 Keperawatan;2024-04-12;yes;yes;yes
+19;2020.02.39/;Dyla Ayu Puspitasari, S.IP;Dosen S1 Keperawatan;2024-03-28;yes;yes;yes
+20;2020.02.39/;Dyla Ayu Puspitasari, S.IP;Dosen S1 Keperawatan;2024-04-09;yes;yes;yes
+21;2020.02.39/;Dyla Ayu Puspitasari, S.IP;Dosen S1 Keperawatan;2024-04-12;yes;yes;yes
+22;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-01-12;yes;yes;yes
+23;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-02-02;yes;yes;yes
+24;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-02-23;yes;yes;yes
+25;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-02-26;yes;yes;yes
+26;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-03-01;yes;yes;yes
+27;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-03-04;yes;yes;yes
+28;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-03-28;yes;yes;yes
+29;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-04-08;yes;yes;yes
+30;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-04-09;yes;yes;yes
+31;2023.01.53/;Bhre Diansyah Dinda Khalifatulloh, S.Tr.Kes.,M.K.M;Dosen S1 Keperawatan;2024-04-12;yes;yes;yes
+32;1463/A;Pujiono ;Rumah Tangga;2024-03-04;yes;yes;yes
+33;1463/A;Pujiono ;Rumah Tangga;2024-03-05;yes;yes;yes
+34;1463/A;Pujiono ;Rumah Tangga;2024-03-28;yes;yes;yes
+35;1463/A;Pujiono ;Rumah Tangga;2024-04-09;yes;yes;yes
+36;1463/A;Pujiono ;Rumah Tangga;2024-04-12;yes;yes;yes
+37;1463/A;Pujiono ;Rumah Tangga;2024-04-15;yes;yes;yes
+38;429/ B;Jurianto;Rumah Tangga;2024-03-28;yes;yes;yes
+39;429/ B;Jurianto;Rumah Tangga;2024-04-09;yes;yes;yes
+40;429/ B;Jurianto;Rumah Tangga;2024-04-12;yes;yes;yes
+41;429/ B;Jurianto;Rumah Tangga;2024-04-15;yes;yes;yes
+42;428/B;Emmanuel Setyo Wibowo;Rumah Tangga;2024-01-31;yes;yes;yes
+43;428/B;Emmanuel Setyo Wibowo;Rumah Tangga;2024-03-28;yes;yes;yes
+44;428/B;Emmanuel Setyo Wibowo;Rumah Tangga;2024-04-09;yes;yes;yes
+45;428/B;Emmanuel Setyo Wibowo;Rumah Tangga;2024-04-12;yes;yes;yes
+46;450/B;Agus Widodo;Rumah Tangga;2024-02-06;yes;yes;yes
+47;450/B;Agus Widodo;Rumah Tangga;2024-02-07;yes;yes;yes
+48;450/B;Agus Widodo;Rumah Tangga;2024-03-28;yes;yes;yes
+49;450/B;Agus Widodo;Rumah Tangga;2024-04-12;yes;yes;yes
+50;450/B;Agus Widodo;Rumah Tangga;2024-04-09;yes;yes;yes
+51;450/B;Agus Widodo;Rumah Tangga;2024-04-15;yes;yes;yes
+52;445/B;Miasih;Rumah Tangga;2024-02-20;yes;yes;yes
+53;445/B;Miasih;Rumah Tangga;2024-03-28;yes;yes;yes
+54;445/B;Miasih;Rumah Tangga;2024-04-09;yes;yes;yes
+55;445/B;Miasih;Rumah Tangga;2024-04-12;yes;yes;yes
+56;427/B;Indarti;Rumah Tangga;2024-03-28;yes;yes;yes
+57;427/B;Indarti;Rumah Tangga;2024-04-09;yes;yes;yes
+58;427/B;Indarti;Rumah Tangga;2024-04-12;yes;yes;yes
+59;427/B;Indarti;Rumah Tangga;2024-04-15;yes;yes;yes
+60;2018.02.21/;Natalia Hendri Susanti;Rumah Tangga;2024-03-28;yes;yes;yes
+61;2018.02.21/;Natalia Hendri Susanti;Rumah Tangga;2024-03-08;yes;yes;yes
+62;2018.02.21/;Natalia Hendri Susanti;Rumah Tangga;2024-04-09;yes;yes;yes
+63;2018.02.21/;Natalia Hendri Susanti;Rumah Tangga;2024-04-12;yes;yes;yes
+64;472/B;V.R. Tri Joko Kumoro;Satpam + Sopir;2024-04-13;yes;yes;yes
+65;472/B;V.R. Tri Joko Kumoro;Satpam + Sopir;2024-04-14;yes;yes;yes
+66;472/B;V.R. Tri Joko Kumoro;Satpam + Sopir;2024-04-15;yes;yes;yes
+67;472/B;V.R. Tri Joko Kumoro;Satpam + Sopir;2024-04-16;yes;yes;yes
+68;04/C/AKP.;David Ardianto;Satpam + Sopir;2024-04-20;yes;yes;yes
+69;04/C/AKP.;David Ardianto;Satpam + Sopir;2024-04-21;yes;yes;yes
+70;-;Luhur Pambudi;Satpam + Sopir;2024-04-12;yes;yes;yes
+71;-;Luhur Pambudi;Satpam + Sopir;2024-04-13;yes;yes;yes
+72;-;Luhur Pambudi;Satpam + Sopir;2024-04-14;yes;yes;yes
+73;-;Rusdi Abdul Gani;Satpam + Sopir;2024-04-15;yes;yes;yes
+74;-;Rusdi Abdul Gani;Satpam + Sopir;2024-04-16;yes;yes;yes
+75;-;Rusdi Abdul Gani;Satpam + Sopir;2024-04-17;yes;yes;yes
+76;03/C/Akp.;Yuli Hariadi Widodo;Satpam + Sopir;2024-02-29;yes;yes;yes
+77;03/C/Akp.;Yuli Hariadi Widodo;Satpam + Sopir;2024-03-28;yes;yes;yes
+78;03/C/Akp.;Yuli Hariadi Widodo;Satpam + Sopir;2024-04-09;yes;yes;yes
+79;03/C/Akp.;Yuli Hariadi Widodo;Satpam + Sopir;2024-04-12;yes;yes;yes
+80;01/A/AKP.;Wisoedhanie Widi Anugrahanti, SKM., M.Kes;Dosen DIV MIK;2024-03-28;yes;yes;yes
+81;01/A/AKP.;Wisoedhanie Widi Anugrahanti, SKM., M.Kes;Dosen DIV MIK;2024-04-09;yes;yes;yes
+82;01/A/AKP.;Wisoedhanie Widi Anugrahanti, SKM., M.Kes;Dosen DIV MIK;2024-04-12;yes;yes;yes
+83;01/A/AKP.;Wisoedhanie Widi Anugrahanti, SKM., M.Kes;Dosen DIV MIK;2024-04-15;yes;yes;yes
+84;01/A/AKP.;Wisoedhanie Widi Anugrahanti, SKM., M.Kes;Dosen DIV MIK;2024-05-06;yes;yes;yes
+85;2019.01.27/;Nanta Sigit, S.Si., M.T;Dosen DIV MIK;2024-02-13;yes;yes;yes
+86;2019.01.27/;Nanta Sigit, S.Si., M.T;Dosen DIV MIK;2024-02-27;yes;yes;yes
+87;2019.01.27/;Nanta Sigit, S.Si., M.T;Dosen DIV MIK;2024-02-28;yes;yes;yes
+88;2019.01.27/;Nanta Sigit, S.Si., M.T;Dosen DIV MIK;2024-03-28;yes;yes;yes
+89;2019.01.27/;Nanta Sigit, S.Si., M.T;Dosen DIV MIK;2024-04-09;yes;yes;yes
+90;2019.01.27/;Nanta Sigit, S.Si., M.T;Dosen DIV MIK;2024-04-12;yes;yes;yes
+91;2019.01.27/;Nanta Sigit, S.Si., M.T;Dosen DIV MIK;2024-04-23;yes;yes;yes
+92;2021.01.45/;Nita Dwi Nur Aini, S.ST., M.Kes;Dosen DIV MIK;2024-02-09;yes;yes;yes
+93;2021.01.45/;Nita Dwi Nur Aini, S.ST., M.Kes;Dosen DIV MIK;2024-03-28;yes;yes;yes
+94;2021.01.45/;Nita Dwi Nur Aini, S.ST., M.Kes;Dosen DIV MIK;2024-04-09;yes;yes;yes
+95;2021.01.45/;Nita Dwi Nur Aini, S.ST., M.Kes;Dosen DIV MIK;2024-04-12;yes;yes;yes
+96;2021.01.45/;Nita Dwi Nur Aini, S.ST., M.Kes;Dosen DIV MIK;2024-04-15;yes;yes;yes
+97;2023.01.50/;Moh. Maulana, S.Tr.Kes., M.K.M;Dosen DIV MIK;2024-02-09;yes;yes;yes
+98;2023.01.50/;Moh. Maulana, S.Tr.Kes., M.K.M;Dosen DIV MIK;2024-03-28;yes;yes;yes
+99;2023.01.50/;Moh. Maulana, S.Tr.Kes., M.K.M;Dosen DIV MIK;2024-04-08;yes;yes;yes
+100;2023.01.50/;Moh. Maulana, S.Tr.Kes., M.K.M;Dosen DIV MIK;2024-04-09;yes;yes;yes
+101;2023.01.50/;Moh. Maulana, S.Tr.Kes., M.K.M;Dosen DIV MIK;2024-04-12;yes;yes;yes
+102;2023.01.50/;Moh. Maulana, S.Tr.Kes., M.K.M;Dosen DIV MIK;2024-04-15;yes;yes;yes
+103;2015.01.11/;Ns. Berlianny Venny Sipollo, S.Kep., MNS;Dosen Profesi Ners;2024-02-19;yes;yes;yes
+104;2015.01.11/;Ns. Berlianny Venny Sipollo, S.Kep., MNS;Dosen Profesi Ners;2024-02-20;yes;yes;yes
+105;2015.01.11/;Ns. Berlianny Venny Sipollo, S.Kep., MNS;Dosen Profesi Ners;2024-02-21;yes;yes;yes
+106;2015.01.11/;Ns. Berlianny Venny Sipollo, S.Kep., MNS;Dosen Profesi Ners;2024-03-28;yes;yes;yes
+107;2015.01.11/;Ns. Berlianny Venny Sipollo, S.Kep., MNS;Dosen Profesi Ners;2024-04-08;yes;yes;yes
+108;2015.01.11/;Ns. Berlianny Venny Sipollo, S.Kep., MNS;Dosen Profesi Ners;2024-04-09;yes;yes;yes
+109;2015.01.11/;Ns. Berlianny Venny Sipollo, S.Kep., MNS;Dosen Profesi Ners;2024-04-12;yes;yes;yes
+110;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-01-23;yes;yes;yes
+111;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-01-24;yes;yes;yes
+112;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-01-25;yes;yes;yes
+113;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-01-26;yes;yes;yes
+114;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-03-28;yes;yes;yes
+115;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-03-01;yes;yes;yes
+116;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-04-09;yes;yes;yes
+117;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-04-12;yes;yes;yes
+118;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-04-01;yes;yes;yes
+119;10/A/AKP;Ns. Febrina Secsaria Handini, S.Kep., M.Kep;Dosen Profesi Ners;2024-04-02;yes;yes;yes
+120;2017.01.17/;Ns. Achmad Syukkur, S.Kep., M.Kep;Dosen Profesi Ners;2024-01-30;yes;yes;yes
+121;2017.01.17/;Ns. Achmad Syukkur, S.Kep., M.Kep;Dosen Profesi Ners;2024-01-31;yes;yes;yes
+122;2017.01.17/;Ns. Achmad Syukkur, S.Kep., M.Kep;Dosen Profesi Ners;2024-02-01;yes;yes;yes
+123;2017.01.17/;Ns. Achmad Syukkur, S.Kep., M.Kep;Dosen Profesi Ners;2024-02-02;yes;yes;yes
+124;2017.01.17/;Ns. Achmad Syukkur, S.Kep., M.Kep;Dosen Profesi Ners;2024-02-05;yes;yes;yes
+125;2017.01.17/;Ns. Achmad Syukkur, S.Kep., M.Kep;Dosen Profesi Ners;2024-02-13;yes;yes;yes
+126;2017.01.17/;Ns. Achmad Syukkur, S.Kep., M.Kep;Dosen Profesi Ners;2024-02-20;yes;yes;yes
+127;2017.01.17/;Ns. Achmad Syukkur, S.Kep., M.Kep;Dosen Profesi Ners;2024-03-28;yes;yes;yes
+128;2017.01.16.;Ns. Yustina Emi Setyobudi, S.Kep;Dosen Profesi Ners;2024-03-28;yes;yes;yes
+129;2017.01.16.;Ns. Yustina Emi Setyobudi, S.Kep;Dosen Profesi Ners;2024-04-09;yes;yes;yes
+130;2017.01.16.;Ns. Yustina Emi Setyobudi, S.Kep;Dosen Profesi Ners;2024-04-12;yes;yes;yes
+131;08/A/Akp;Eli Lea Widhia Purwandhani , Sst;Tendik;2024-03-28;yes;yes;yes
+132;08/A/Akp;Eli Lea Widhia Purwandhani , Sst;Tendik;2024-04-09;yes;yes;yes
+133;08/A/Akp;Eli Lea Widhia Purwandhani , Sst;Tendik;2024-04-12;yes;yes;yes
+134;08/A/Akp;Eli Lea Widhia Purwandhani , Sst;Tendik;2024-04-08;yes;yes;yes
+135;08/A/Akp;Eli Lea Widhia Purwandhani , Sst;Tendik;2024-04-15;yes;yes;yes
+136;08/A/Akp;Eli Lea Widhia Purwandhani , Sst;Tendik;2024-04-16;yes;yes;yes
+137;2016.01.15.;Ns. Narita Diatanti, S.Kep ;Tendik;2024-02-05;yes;yes;yes
+138;2016.01.15.;Ns. Narita Diatanti, S.Kep ;Tendik;2024-02-06;yes;yes;yes
+139;2016.01.15.;Ns. Narita Diatanti, S.Kep ;Tendik;2024-02-12;yes;yes;yes
+140;2016.01.15.;Ns. Narita Diatanti, S.Kep ;Tendik;2024-03-07;yes;yes;yes
+141;2016.01.15.;Ns. Narita Diatanti, S.Kep ;Tendik;2024-03-28;yes;yes;yes
+142;2016.01.15.;Ns. Narita Diatanti, S.Kep ;Tendik;2024-04-09;yes;yes;yes
+143;2016.01.15.;Ns. Narita Diatanti, S.Kep ;Tendik;2024-04-12;yes;yes;yes
+144;2019.02.25/;Raswati Prapti Rahayu,S.St;Tendik;2024-03-28;yes;yes;yes
+145;2019.02.25/;Raswati Prapti Rahayu,S.St;Tendik;2024-03-06;yes;yes;yes
+146;2019.02.25/;Raswati Prapti Rahayu,S.St;Tendik;2024-03-12;yes;yes;yes
+147;2019.02.25/;Raswati Prapti Rahayu,S.St;Tendik;2024-04-09;yes;yes;yes
+148;2019.02.25/;Raswati Prapti Rahayu,S.St;Tendik;2024-04-12;yes;yes;yes
+149;2022.01.46/;Vincensia Dea Prasetya Putri, Amd.Kes;Tendik;2024-03-28;yes;yes;yes
+150;2022.01.46/;Vincensia Dea Prasetya Putri, Amd.Kes;Tendik;2024-04-09;yes;yes;yes
+151;2022.01.46/;Vincensia Dea Prasetya Putri, Amd.Kes;Tendik;2024-04-12;yes;yes;yes
+152;2022.01.46/;Vincensia Dea Prasetya Putri, Amd.Kes;Tendik;2024-04-08;yes;yes;yes
+153;2022.01.48/;Ns. Oktavia Indriyani, S.Kep;Tendik;2024-03-28;yes;yes;yes
+154;2022.01.48/;Ns. Oktavia Indriyani, S.Kep;Tendik;2024-04-01;yes;yes;yes
+155;2022.01.48/;Ns. Oktavia Indriyani, S.Kep;Tendik;2024-04-02;yes;yes;yes
+156;2022.01.48/;Ns. Oktavia Indriyani, S.Kep;Tendik;2024-04-09;yes;yes;yes
+157;2022.01.48/;Ns. Oktavia Indriyani, S.Kep;Tendik;2024-04-12;yes;yes;yes
+158;2023.01.55/;Yushinta Elsa Valina, S.Farm;Tendik;2024-03-28;yes;yes;yes
+159;2023.01.55/;Yushinta Elsa Valina, S.Farm;Tendik;2024-04-09;yes;yes;yes
+160;2023.01.55/;Yushinta Elsa Valina, S.Farm;Tendik;2024-04-12;yes;yes;yes
+161;2024.01.56/;Nancy Ratu Jovancha, S.Farm;Tendik;2024-03-08;yes;yes;yes
+162;2024.01.56/;Nancy Ratu Jovancha, S.Farm;Tendik;2024-03-28;yes;yes;yes
+163;2024.01.56/;Nancy Ratu Jovancha, S.Farm;Tendik;2024-04-09;yes;yes;yes
+164;2024.01.56/;Nancy Ratu Jovancha, S.Farm;Tendik;2024-04-12;yes;yes;yes
+165;1675/A;Wienda Setyowati, Se;Tendik - Admin;2024-03-28;yes;yes;yes
+166;1675/A;Wienda Setyowati, Se;Tendik - Admin;2024-04-09;yes;yes;yes
+167;1675/A;Wienda Setyowati, Se;Tendik - Admin;2024-04-12;yes;yes;yes
+168;1685/A;Kristina Rini Susanti;Tendik - Admin;2024-03-08;yes;yes;yes
+169;1685/A;Kristina Rini Susanti;Tendik - Admin;2024-03-28;yes;yes;yes
+170;1685/A;Kristina Rini Susanti;Tendik - Admin;2024-04-09;yes;yes;yes
+171;1685/A;Kristina Rini Susanti;Tendik - Admin;2024-04-12;yes;yes;yes
+172;2018.02.20/;Magdalena Novitasari Dwi Susanti, Amd;Tendik - Admin;2024-02-05;yes;yes;yes
+173;2018.02.20/;Magdalena Novitasari Dwi Susanti, Amd;Tendik - Admin;2024-03-28;yes;yes;yes
+174;2018.02.20/;Magdalena Novitasari Dwi Susanti, Amd;Tendik - Admin;2024-03-19;yes;yes;yes
+175;2018.02.20/;Magdalena Novitasari Dwi Susanti, Amd;Tendik - Admin;2024-03-20;yes;yes;yes
+176;2018.02.20/;Magdalena Novitasari Dwi Susanti, Amd;Tendik - Admin;2024-04-09;yes;yes;yes
+177;2018.02.20/;Magdalena Novitasari Dwi Susanti, Amd;Tendik - Admin;2024-04-12;yes;yes;yes
+178;2023.02.53/;Alicia Dinda Gracia Putri, S.Tr.Ak;Tendik - Admin;2024-03-28;yes;yes;yes
+179;2023.02.53/;Alicia Dinda Gracia Putri, S.Tr.Ak;Tendik - Admin;2024-04-09;yes;yes;yes
+180;2023.02.53/;Alicia Dinda Gracia Putri, S.Tr.Ak;Tendik - Admin;2024-04-12;yes;yes;yes
+181;-;Atanasius Omega Dewantara, SE;Tendik - Admin;2024-03-28;yes;yes;yes
+182;-;Atanasius Omega Dewantara, SE;Tendik - Admin;2024-04-09;yes;yes;yes
+183;-;Atanasius Omega Dewantara, SE;Tendik - Admin;2024-04-12;yes;yes;yes
+184;1283/A;Wibowo, S.Kep., Ns. M.Biomed;Dosen Prodi S1 Farmasi;2024-02-09;yes;yes;yes
+185;1283/A;Wibowo, S.Kep., Ns. M.Biomed;Dosen Prodi S1 Farmasi;2024-02-20;yes;yes;yes
+186;1283/A;Wibowo, S.Kep., Ns. M.Biomed;Dosen Prodi S1 Farmasi;2024-03-28;yes;yes;yes
+187;1283/A;Wibowo, S.Kep., Ns. M.Biomed;Dosen Prodi S1 Farmasi;2024-04-12;yes;yes;yes
+188;1283/A;Wibowo, S.Kep., Ns. M.Biomed;Dosen Prodi S1 Farmasi;2024-04-09;yes;yes;yes
+189;2021.01.44/;Venny Kurnia Andika, S.Si., M.Biotech;Dosen Prodi S1 Farmasi;2024-02-12;yes;yes;yes
+190;2021.01.44/;Venny Kurnia Andika, S.Si., M.Biotech;Dosen Prodi S1 Farmasi;2024-02-13;yes;yes;yes
+191;2021.01.44/;Venny Kurnia Andika, S.Si., M.Biotech;Dosen Prodi S1 Farmasi;2024-03-28;yes;yes;yes
+192;2021.01.44/;Venny Kurnia Andika, S.Si., M.Biotech;Dosen Prodi S1 Farmasi;2024-04-01;yes;yes;yes
+193;2021.01.44/;Venny Kurnia Andika, S.Si., M.Biotech;Dosen Prodi S1 Farmasi;2024-04-09;yes;yes;yes
+194;2021.01.44/;Venny Kurnia Andika, S.Si., M.Biotech;Dosen Prodi S1 Farmasi;2024-04-12;yes;yes;yes
+195;2022.01.49/;apt. Sirilus Deodatus Sawu, S.Farm., M.Farm;Dosen Prodi S1 Farmasi;2024-03-28;yes;yes;yes
+196;2022.01.49/;apt. Sirilus Deodatus Sawu, S.Farm., M.Farm;Dosen Prodi S1 Farmasi;2024-04-01;yes;yes;yes
+197;2022.01.49/;apt. Sirilus Deodatus Sawu, S.Farm., M.Farm;Dosen Prodi S1 Farmasi;2024-04-02;yes;yes;yes
+198;2022.01.49/;apt. Sirilus Deodatus Sawu, S.Farm., M.Farm;Dosen Prodi S1 Farmasi;2024-04-09;yes;yes;yes
+199;2022.01.49/;apt. Sirilus Deodatus Sawu, S.Farm., M.Farm;Dosen Prodi S1 Farmasi;2024-04-12;yes;yes;yes
+200;2020.02.38/;Ferra Meladiana, S.IP;Perpustakaan;2024-01-26;yes;yes;yes
+201;2020.02.38/;Ferra Meladiana, S.IP;Perpustakaan;2024-03-28;yes;yes;yes
+202;2020.02.38/;Ferra Meladiana, S.IP;Perpustakaan;2024-04-09;yes;yes;yes
+203;2020.02.38/;Ferra Meladiana, S.IP;Perpustakaan;2024-04-12;yes;yes;yes
+204;-;Yonathan Tobias Buttok, S.Tr.Kom;IT;2024-02-15;yes;yes;yes
+205;-;Yonathan Tobias Buttok, S.Tr.Kom;IT;2024-03-28;yes;yes;yes
+206;-;Yonathan Tobias Buttok, S.Tr.Kom;IT;2024-03-15;yes;yes;yes
+207;-;Yonathan Tobias Buttok, S.Tr.Kom;IT;2024-04-09;yes;yes;yes
+208;-;Yonathan Tobias Buttok, S.Tr.Kom;IT;2024-04-12;yes;yes;yes
+209;-;Yonathan Tobias Buttok, S.Tr.Kom;IT;2024-04-23;yes;yes;yes
+210;1098/A;Emy Sutiyarsih, S.Kep., Ns., M.Kes;Dosen D3 Keperawatan;2024-03-28;yes;yes;yes
+211;1098/A;Emy Sutiyarsih, S.Kep., Ns., M.Kes;Dosen D3 Keperawatan;2024-04-09;yes;yes;yes
+212;1098/A;Emy Sutiyarsih, S.Kep., Ns., M.Kes;Dosen D3 Keperawatan;2024-04-12;yes;yes;yes
+213;1674/A;Ns. Monika Luhung, S.Kep., M.Kes;Dosen D3 Keperawatan;2024-03-28;yes;yes;yes
+214;1674/A;Ns. Monika Luhung, S.Kep., M.Kes;Dosen D3 Keperawatan;2024-03-14;yes;yes;yes
+215;1674/A;Ns. Monika Luhung, S.Kep., M.Kes;Dosen D3 Keperawatan;2024-04-09;yes;yes;yes
+216;1674/A;Ns. Monika Luhung, S.Kep., M.Kes;Dosen D3 Keperawatan;2024-04-12;yes;yes;yes
+217;1780/A;Ns. Ellia Ariesti, S.Kep., M.Kep;Dosen D3 Keperawatan;2024-03-28;yes;yes;yes
+218;1780/A;Ns. Ellia Ariesti, S.Kep., M.Kep;Dosen D3 Keperawatan;2024-04-09;yes;yes;yes
+219;1780/A;Ns. Ellia Ariesti, S.Kep., M.Kep;Dosen D3 Keperawatan;2024-04-12;yes;yes;yes
+220;1780/A;Ns. Ellia Ariesti, S.Kep., M.Kep;Dosen D3 Keperawatan;2024-04-15;yes;yes;yes
+221;09/A/AKP;Ns. Ifa Pannya Sakti, S.Kep., M.Kes.;Dosen D3 Keperawatan;2024-02-27;yes;yes;yes
+222;09/A/AKP;Ns. Ifa Pannya Sakti, S.Kep., M.Kes.;Dosen D3 Keperawatan;2024-03-28;yes;yes;yes
+223;09/A/AKP;Ns. Ifa Pannya Sakti, S.Kep., M.Kes.;Dosen D3 Keperawatan;2024-04-09;yes;yes;yes
+224;09/A/AKP;Ns. Ifa Pannya Sakti, S.Kep., M.Kes.;Dosen D3 Keperawatan;2024-04-12;yes;yes;yes
+`;
+
+const rows = csvData.trim().split("\n").map(r => r.split(";"));
+
+let tableHTML = "";
+
+rows.forEach((row,i)=>{
+
+    tableHTML += "<tr>";
+
+    row.forEach(cell=>{
+        if(i==0){
+            tableHTML += `<th>${cell}</th>`;
+        }else{
+            tableHTML += `<td>${cell}</td>`;
+        }
+    });
+
+    tableHTML += "</tr>";
+});
+
+document.getElementById("csvTable").innerHTML = tableHTML;
+
+</script>
+
+</body>
+</html>
